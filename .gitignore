@@ -18,3 +18,4 @@ __pycache__/
 # Test and coverage output
 .coverage
 htmlcov/
+careerpilot_memory.json
