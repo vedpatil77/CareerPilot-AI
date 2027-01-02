@@ -19,3 +19,4 @@ __pycache__/
 .coverage
 htmlcov/
 careerpilot_memory.json
+.careerpilot_rag/
