@@ -63,6 +63,16 @@ its session ID. The JSON memory file stays local and is excluded from Git.
 This is bounded conversation history, not semantic or human-like long-term
 memory.
 
+### Day 8: Multi-agent systems
+
+`day8.py` uses a Groq-powered Coordinator Agent to select from four bounded
+specialists: Job Search, Resume Analysis, Skill Gap, and Research. The
+specialists reuse the validated Day 2/3 tools, Day 3 sample candidate profile,
+and optional Day 6 local RAG index. Shared state records their tasks, statuses,
+inputs, outputs, errors, and the final report. Tool execution, specialist
+retries, and coordinator rounds are capped. The offline `--demo` uses fictional
+sample data and does not require an API key.
+
 ## Technology stack
 
 - Python
@@ -84,14 +94,26 @@ CareerPilot-AI/
 ├── DAY2_LEARNING.md    # Day 2 concepts, architecture, and examples
 ├── DAY3_LEARNING.md    # Day 3 multi-tool concepts and examples
 ├── DAY4_LEARNING.md    # Day 4 memory concepts and examples
+├── DAY5_LEARNING.md    # Day 5 plan-execute-reflect workflow
+├── DAY6_LEARNING.md    # Day 6 local retrieval-augmented generation
+├── DAY7_LEARNING.md    # Day 7 bounded autonomous agent
+├── DAY8_LEARNING.md    # Day 8 multi-agent coordination
 ├── day2.py             # Sample job data, tools, schemas, and agent loop
 ├── day3.py             # Multiple career tools and tool orchestration
 ├── day4.py             # Session memory, JSON storage, and interactive CLI
+├── day5.py             # Plan-execute-reflect workflow
+├── day6.py             # Local FAISS document retrieval and RAG
+├── day7.py             # Bounded autonomous career agent
+├── day8.py             # Coordinator and specialized career agents
 ├── main.py             # Day 1 job-description analysis
 ├── requirements.txt    # Python dependencies
 ├── test_day2.py        # Offline Day 2 tool tests
 ├── test_day3.py        # Offline Day 3 tool and orchestration tests
-└── test_day4.py        # Offline Day 4 memory and agent tests
+├── test_day4.py        # Offline Day 4 memory and agent tests
+├── test_day5.py        # Day 5 workflow tests
+├── test_day6.py        # Day 6 local RAG tests
+├── test_day7.py        # Day 7 autonomous agent tests
+└── test_day8.py        # Mocked Day 8 multi-agent tests
 ```
 
 Create a local `.env` file for your API key. The local `careerpilot_memory.json`
@@ -196,6 +218,24 @@ example, with `python day4.py --history-limit 30`. Complete turns remain intact,
 so a single oversized turn can exceed that target. All live model interactions
 require a valid `GROQ_API_KEY` and network access.
 
+Run Day 8 interactively with a Groq API key:
+
+```bash
+python day8.py
+```
+
+Run the offline multi-agent demonstration without an API key:
+
+```bash
+python day8.py --demo
+```
+
+Enable the optional local Day 6 index for interactive research:
+
+```bash
+python day8.py --with-rag
+```
+
 ## Run tests
 
 Run all offline tests with:
@@ -208,6 +248,15 @@ Day 2–4 tests use local sample data and mocked Groq responses; they do not
 make API calls or require an API key. Day 4 storage tests use temporary
 directories. To run the suite with pytest instead, use `python -m pytest -q`
 if pytest is installed.
+
+Run Day 8 tests specifically with:
+
+```bash
+python -m pytest -v test_day8.py
+```
+
+Day 8 tests mock Groq responses and use fake local RAG stores; they do not
+make API calls or require an API key.
 
 ## Current limitations
 
